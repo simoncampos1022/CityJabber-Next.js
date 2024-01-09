@@ -1,5 +1,6 @@
 import { Dropdown } from "react-bootstrap";
 import Image from "next/image";
+import Link from "next/link";
 
 const AvatarDropdown = ({ username, avatarUrl, handleLogout }) => {
   const menuStyle = {
@@ -19,9 +20,11 @@ const AvatarDropdown = ({ username, avatarUrl, handleLogout }) => {
         />
       </Dropdown.Toggle>
       <Dropdown.Menu>
-        <Dropdown.Item href="#settings">Account Settings</Dropdown.Item>
-        <Dropdown.Item href="#Colletions">My Collections</Dropdown.Item>
-        <Dropdown.Item href="#">About Me</Dropdown.Item>
+        <Dropdown.Item href="#settings">
+          <Link href="/user/setting"> Account Settings</Link>
+        </Dropdown.Item>
+        {/* <Dropdown.Item href="#Colletions">My Collections</Dropdown.Item>
+        <Dropdown.Item href="#">About Me</Dropdown.Item> */}
 
         <Dropdown.Divider />
         <Dropdown.Item href="#logout" onClick={handleLogout}>
